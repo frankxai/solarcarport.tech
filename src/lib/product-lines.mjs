@@ -4,10 +4,21 @@
  *
  * THE RULE (enforced by tests/public-invariants.test.mjs):
  *   A line gets an `Offer` only when a numeric price is published on the operator's
- *   own public pages. Every offer must carry a `priceEvidence` record naming the URL
- *   and the verbatim string the number was read from. No evidence, no offer. No offer,
- *   no price. A line with no published price still gets a `Product` node — it is a real
+ *   own public pages. Every offer must carry a `priceEvidence` record naming the URL,
+ *   the date it was read, the exact contiguous price token as published, and the label
+ *   from the separate DOM node it belongs to. No evidence, no offer. No offer, no
+ *   price. A line with no published price still gets a `Product` node — it is a real
  *   product — but it gets no price and no `Offer` at all.
+ *
+ * WHY THERE IS NO `verbatim` FIELD (corrected 2026-12-05 after review):
+ *   The live page does not print the label and the price as one contiguous string. The
+ *   label sits in an <a> inside one paragraph, the price in a <p> of its own, roughly
+ *   366 characters apart in the served HTML. An earlier revision stored
+ *   'Doppel-Carport inkl. 18 PV-Module 7.470,-€' under a field named `verbatim`, which
+ *   the page never emits: the 18-module label also prints a non-breaking space
+ *   (`Doppel-Carport\u00a0 inkl. 18 PV-Module`), so even the label alone did not match
+ *   byte for byte. The field is now `reconstructed`, named for what it is, and it sits
+ *   beside `label` and `priceToken`, which are the two exact page strings.
  *
  * WHY THE PRICES COME FROM THE LIVE SITE AND NOT FROM src/components/shop/SolarShop.tsx:
  * The live operator pages publish real prices ("4.470,-€", "6.970,-€", "7.470,-€").
@@ -36,8 +47,14 @@ export const PRODUCT_LINES = [
         price: '6970.00',
         url: `${LIVE_SITE}/SolarCarport`,
         priceEvidence: {
-          url: `${LIVE_SITE}/SolarCarport`,
-          verbatim: 'Doppel-Carport inkl. 15 PV-Module 6.970,-€',
+          sourceUrl: `${LIVE_SITE}/SolarCarport`,
+          fetchedAt: '2026-12-05',
+          // Exact text of the label node (an <a> inside the product paragraph).
+          label: 'Doppel-Carport inkl. 15 PV-Module',
+          // Exact contiguous token of the price node (its own <p>), as rendered.
+          priceToken: '6.970,-€',
+          // Named as a reconstruction because the page never prints these contiguously.
+          reconstructed: 'Doppel-Carport inkl. 15 PV-Module … 6.970,-€',
         },
       },
       {
@@ -45,8 +62,13 @@ export const PRODUCT_LINES = [
         price: '7470.00',
         url: `${LIVE_SITE}/SolarCarport`,
         priceEvidence: {
-          url: `${LIVE_SITE}/SolarCarport`,
-          verbatim: 'Doppel-Carport inkl. 18 PV-Module 7.470,-€',
+          sourceUrl: `${LIVE_SITE}/SolarCarport`,
+          fetchedAt: '2026-12-05',
+          // The page prints U+00A0 between "Doppel-Carport" and "inkl." on this card.
+          // Kept as an escape so the byte is visible in review and survives an editor.
+          label: 'Doppel-Carport\u00a0 inkl. 18 PV-Module',
+          priceToken: '7.470,-€',
+          reconstructed: 'Doppel-Carport inkl. 18 PV-Module … 7.470,-€',
         },
       },
     ],

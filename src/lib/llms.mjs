@@ -42,7 +42,7 @@ export function buildLlmsText(routes = ROUTES) {
     '',
     ...pricedLines.flatMap((line) =>
       line.offers.map(
-        (offer) => `- ${offer.name}: ${offer.price} EUR — ${offer.priceEvidence.url}`,
+        (offer) => `- ${offer.name}: ${offer.price} EUR — ${offer.priceEvidence.sourceUrl}`,
       ),
     ),
     '',

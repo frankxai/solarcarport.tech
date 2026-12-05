@@ -68,10 +68,15 @@ function walk(node, visit) {
 }
 
 /** "6.970,-€" -> 6970. German thousands separator, whole euros, no cents published. */
-function priceFromVerbatim(verbatim) {
-  const match = verbatim.match(/(\d{1,3}(?:\.\d{3})*),-/);
-  assert.ok(match, `price evidence has no parsable amount: ${verbatim}`);
+function priceFromToken(token) {
+  const match = token.match(/(\d{1,3}(?:\.\d{3})*),-€/);
+  assert.ok(match, `price token is not a published German amount: ${JSON.stringify(token)}`);
   return Number(match[1].replace(/\./g, ''));
+}
+
+/** Page text -> comparable text. NBSP becomes a space: the 18-module label prints one. */
+function normalise(text) {
+  return text.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 const pages = pageFiles();
@@ -258,7 +263,7 @@ test('the five real product lines exist, and unpriced lines carry no price at al
   }
 });
 
-test('no Offer exists without a price, and every price traces to a published string', () => {
+test('no Offer exists without a price, and every price traces to a published token', () => {
   const data = buildStructuredData();
   const offers = [];
   walk(data, (node) => {
@@ -274,24 +279,65 @@ test('no Offer exists without a price, and every price traces to a published str
     assert.equal(offer.availability, undefined, 'availability is not published; do not claim it');
   }
 
-  // Every emitted price must equal an amount parsed out of a recorded verbatim string,
-  // and that string must name the offer it belongs to.
+  // Every emitted price must equal an amount parsed out of the exact contiguous price
+  // token recorded from the page, and the label that sits in a different DOM node must
+  // name the same offer. Nothing here claims a contiguous "label price" quote.
   for (const line of PRODUCT_LINES) {
     for (const offer of line.offers) {
-      assert.ok(offer.priceEvidence, `${offer.name}: offer without price evidence`);
+      const evidence = offer.priceEvidence;
+      assert.ok(evidence, `${offer.name}: offer without price evidence`);
+
       assert.match(
-        offer.priceEvidence.url,
+        evidence.sourceUrl,
         /^https:\/\/www\.solarcarport\.tech\//,
         `${offer.name}: price evidence must come from the operator's published site`,
       );
+      assert.match(
+        evidence.fetchedAt,
+        /^\d{4}-\d{2}-\d{2}$/,
+        `${offer.name}: fetchedAt must be the ISO date the page was read`,
+      );
+
+      // The token is the money alone, in the operator's published German format.
+      assert.match(
+        evidence.priceToken,
+        /^\d{1,3}(?:\.\d{3})*,-€$/,
+        `${offer.name}: priceToken must be a bare published amount, not a sentence`,
+      );
       assert.equal(
         Number(offer.price),
-        priceFromVerbatim(offer.priceEvidence.verbatim),
-        `${offer.name}: emitted price does not match its own evidence string`,
+        priceFromToken(evidence.priceToken),
+        `${offer.name}: emitted price does not match its contiguous price token`,
+      );
+
+      // The label is a separate node. Normalising NBSP and space runs must reproduce the
+      // offer name exactly — the 18-module label prints a non-breaking space on the page.
+      assert.equal(
+        normalise(evidence.label),
+        offer.name,
+        `${offer.name}: evidence label does not match the offer name`,
+      );
+      assert.doesNotMatch(
+        evidence.label,
+        /€/,
+        `${offer.name}: the label node does not contain the price, so evidence.label must not either`,
       );
       assert.ok(
-        offer.priceEvidence.verbatim.includes(offer.name),
-        `${offer.name}: evidence string does not name this offer`,
+        evidence.reconstructed.includes(evidence.priceToken),
+        `${offer.name}: the reconstruction must carry the exact token`,
+      );
+
+      // The regression this correction fixes: a single field named `verbatim` holding a
+      // label and a price that the page never prints together.
+      assert.equal(
+        'verbatim' in evidence,
+        false,
+        `${offer.name}: evidence must not claim a contiguous verbatim quote`,
+      );
+      assert.equal(
+        'url' in evidence,
+        false,
+        `${offer.name}: use sourceUrl, so the evidence shape stays explicit`,
       );
     }
   }

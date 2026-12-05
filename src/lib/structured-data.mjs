@@ -11,7 +11,9 @@
  *    no service fee is published anywhere on the site.
  *  - `Product` exists for all five real lines. `Offer` and `price` exist only for the
  *    lines that publish a numeric price, and each price carries a `priceEvidence` record
- *    of the URL and verbatim string it was read from (src/lib/product-lines.mjs).
+ *    of the source URL, the date read, and the exact contiguous price token it was read
+ *    from (src/lib/product-lines.mjs). No evidence record claims the label and price are
+ *    one contiguous page string — the page separates them.
  *  - The relationship between AER GmbH and the "RIAL Energy GmbH" named in this repo's
  *    visible copy is deliberately not asserted. `name` is the Impressum entity and
  *    nothing links the two.
