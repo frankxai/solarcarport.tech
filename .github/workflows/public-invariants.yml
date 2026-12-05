@@ -1,0 +1,23 @@
+name: public-invariants
+
+# Dependency-free on purpose: the invariant tests import only `node:*` and the repo's
+# plain ESM data modules, so this job needs no `npm ci` and cannot be broken by a
+# lockfile mismatch. It is the CI surface for the `prebuild` gate.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  invariants:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Invariant tests
+        run: node --test "tests/**/*.test.mjs"
