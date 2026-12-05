@@ -1,21 +1,17 @@
 import { MetadataRoute } from 'next';
+import { sitemapRoutes } from '@/lib/site-routes.mjs';
 
+/**
+ * Built from the shared route registry (src/lib/site-routes.mjs). Non-public routes are
+ * filtered out there, so the multi-tenant embed can never leak into the sitemap, and
+ * `lastModified` is a reviewed date instead of being omitted entirely (which is what
+ * the previous version did).
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://solarcarport.tech';
-
-  const routes = [
-    '',
-    '/commercial-audit',
-    '/digital',
-    '/partner-widget',
-    '/system-check',
-    '/v2',
-    '/vault',
-  ];
-
-  return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
-    changeFrequency: 'weekly',
-    priority: route === '' ? 1 : 0.8,
+  return sitemapRoutes().map((entry) => ({
+    url: entry.url,
+    lastModified: entry.lastModified,
+    changeFrequency: 'monthly' as const,
+    priority: entry.priority,
   }));
 }

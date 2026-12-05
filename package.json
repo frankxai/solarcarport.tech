@@ -4,8 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node --test \"tests/**/*.test.mjs\"",
     "build": "next build",
     "start": "next start",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "test:invariants": "node --test \"tests/**/*.test.mjs\"",
+    "verify:price-evidence": "node scripts/check-price-evidence.mjs",
     "lint": "next lint"
   },
   "dependencies": {
