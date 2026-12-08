@@ -35,7 +35,7 @@ export function ProjectProof() {
           </div>
           <div className="max-w-xl lg:justify-self-end">
             <p className="text-base leading-7 text-slate-300 font-light">
-              Diese Aufnahmen stammen aus dem bestehenden SolarCarport.tech Medienbestand. Sie zeigen realisierte Systemrichtungen der RIAL Energy GmbH in Deutschland.
+              Diese Aufnahmen stammen aus dem bestehenden SolarCarport.tech Medienbestand. Sie zeigen realisierte Systemrichtungen der AER GmbH in Deutschland.
             </p>
             <a href="#configurator" className="touch-target mt-5 inline-flex items-center gap-2 text-sm font-bold text-amber-400 hover:text-amber-300 transition-colors">
               <span>Eigenen Standort prüfen</span> <ArrowRight className="h-4 w-4" aria-hidden="true" />

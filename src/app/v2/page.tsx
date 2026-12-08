@@ -70,7 +70,7 @@ export default function V2Page() {
       {/* V2 Hero */}
       <HeroV2 lang={lang} />
 
-      {/* RIAL Energy Solar E-Shop & Hardware Warehouse */}
+      {/* AER Solar E-Shop & Hardware Warehouse */}
       <div id="v2-shop">
         <SolarShop 
           onOpenERP={() => setErpOpen(true)} 
@@ -97,7 +97,7 @@ export default function V2Page() {
         lang={lang}
       />
 
-      {/* RIAL Energy Live ERP Inventory Drawer */}
+      {/* AER Live ERP Inventory Drawer */}
       <LiveERPDrawer 
         isOpen={erpOpen} 
         onClose={() => setErpOpen(false)} 

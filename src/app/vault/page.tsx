@@ -58,7 +58,7 @@ const VAULT_ITEMS: VaultItem[] = [
     filename: 'rial_solar_sizer_cli.py',
     filesize: '24 KB',
     type: 'Python',
-    description: 'Eigenständiges Python-Skript zur automatischen Generierung von RIAL Energy Seesen ERP-Stücklisten.',
+    description: 'Eigenständiges Python-Skript zur automatischen Generierung von AER Seesen ERP-Stücklisten.',
     badge: 'Executable Script',
   },
   {
@@ -163,8 +163,8 @@ export default function VaultPage() {
 
         {/* Support Footnote */}
         <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800/80 text-center text-xs text-slate-400 space-y-2">
-          <p>Alle Downloads sind mit Ihrer RIAL Energy Lizenz verknüpft und lebenslang über diesen Link abrufbar.</p>
-          <p className="text-slate-500 text-[11px]">Fragen zur Montage oder Hardware-Bestellung? Wenden Sie sich direkt an Ihren RIAL Energy Fachpartner.</p>
+          <p>Alle Downloads sind mit Ihrer AER Lizenz verknüpft und lebenslang über diesen Link abrufbar.</p>
+          <p className="text-slate-500 text-[11px]">Fragen zur Montage oder Hardware-Bestellung? Wenden Sie sich direkt an Ihren AER Fachpartner.</p>
         </div>
 
       </section>

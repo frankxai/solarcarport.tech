@@ -34,7 +34,7 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onSelectCatego
               Vom privaten Stellplatz <span className="italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-500">bis zum Fuhrpark.</span>
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-7 text-slate-300 font-light">Die Karten zeigen Systemrichtungen der RIAL Energy GmbH. Abmessungen, Leistung und Statik entstehen aus der individuellen Standortprüfung.</p>
+          <p className="max-w-md text-sm leading-7 text-slate-300 font-light">Die Karten zeigen Systemrichtungen der AER GmbH. Abmessungen, Leistung und Statik entstehen aus der individuellen Standortprüfung.</p>
         </div>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

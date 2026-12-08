@@ -50,7 +50,7 @@ export const HeaderV2: React.FC<HeaderV2Props> = ({ onOpenERP, lang, setLang }) 
                 <span className="text-white font-bold text-[17px] tracking-tight">SolarCarport</span>
                 <span className="text-amber-400 font-extrabold text-[17px]">.tech</span>
               </div>
-              <p className="text-[9.5px] text-slate-400 font-semibold tracking-wider uppercase">RIAL Energy GmbH • Seesen</p>
+              <p className="text-[9.5px] text-slate-400 font-semibold tracking-wider uppercase">AER GmbH • Seesen</p>
             </div>
           </a>
 

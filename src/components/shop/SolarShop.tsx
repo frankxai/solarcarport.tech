@@ -239,7 +239,7 @@ const shopProducts: ShopProduct[] = [
       '22kW Ladeleistung mit automatischer Phasenanpassung',
       'Bidirektionales Laden (Nutzt Fahrzeugbatterie als Heimspeicher)',
       'RFID Authentifizierung & App-Steuerung per WLAN/4G',
-      'Passgenaue Halterung für RIAL Energy Aluminiumpfosten',
+      'Passgenaue Halterung für AER Aluminiumpfosten',
       'MID-zertifizierter Stromzähler für Firmenwagen-Abrechnung'
     ],
     configMapping: {
@@ -288,7 +288,7 @@ export const SolarShop: React.FC<SolarShopProps> = ({ onOpenERP, onOpenLeadModal
             </h2>
             
             <p className="text-slate-300 text-sm sm:text-base font-light max-w-2xl leading-relaxed">
-              Direkt ab RIAL Energy Lager Seesen (Harz). Vollständige Photovoltaik-Überdachungssets inkl. Modulen, T6 Aluminiumtragwerk, Dichtungen, Statikzertifikat und <strong>0% MwSt (§ 12 Abs. 3 UStG)</strong>.
+              Direkt ab AER Lager Seesen (Harz). Vollständige Photovoltaik-Überdachungssets inkl. Modulen, T6 Aluminiumtragwerk, Dichtungen, Statikzertifikat und <strong>0% MwSt (§ 12 Abs. 3 UStG)</strong>.
             </p>
           </div>
 

@@ -17,7 +17,7 @@ interface TenantBranding {
 export interface TenantConfig {
   id: string; // Slug identifier e.g. 'solartechnik-nord'
   branding: TenantBranding;
-  pricingMarkupMultiplier: number; // e.g. 1.20 (+20% over RIAL baseline)
+  pricingMarkupMultiplier: number; // e.g. 1.20 (+20% over AER baseline)
   customLaborRatePerSpot?: number; // e.g. 750 EUR
   enableV2XOption: boolean;
   enableCommercialOption: boolean;

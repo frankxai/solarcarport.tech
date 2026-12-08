@@ -107,7 +107,7 @@ export const LeadSummaryModal: React.FC<LeadSummaryModalProps> = ({ isOpen, onCl
 
         {!prepared ? (
           <form onSubmit={(event) => { event.preventDefault(); setPrepared(true); }} className="mt-7 space-y-4">
-            <p className="rounded-2xl border border-sky-300/20 bg-sky-300/[0.06] p-4 text-xs leading-5 text-sky-100">Ihre Kontaktdaten werden zunächst nur in diesem Browser vorbereitet. Empfänger einer von Ihnen ausdrücklich im E-Mail-Programm versendeten Anfrage ist die RIAL Energy GmbH. Es wird nichts automatisch gesendet; Daten verlassen Ihren Browser erst, wenn Sie den Versand selbst auslösen. Details: <a href="https://www.rialenergy.de/datenschutzerklarung" target="_blank" rel="noreferrer" className="font-bold underline">Datenschutzerklärung</a> und <a href="https://www.rialenergy.de/impressum" target="_blank" rel="noreferrer" className="font-bold underline">Impressum</a>.</p>
+            <p className="rounded-2xl border border-sky-300/20 bg-sky-300/[0.06] p-4 text-xs leading-5 text-sky-100">Ihre Kontaktdaten werden zunächst nur in diesem Browser vorbereitet. Empfänger einer von Ihnen ausdrücklich im E-Mail-Programm versendeten Anfrage ist die AER GmbH. Es wird nichts automatisch gesendet; Daten verlassen Ihren Browser erst, wenn Sie den Versand selbst auslösen. Details: <a href="https://www.rialenergy.de/datenschutzerklarung" target="_blank" rel="noreferrer" className="font-bold underline">Datenschutzerklärung</a> und <a href="https://www.rialenergy.de/impressum" target="_blank" rel="noreferrer" className="font-bold underline">Impressum</a>.</p>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field icon={User} label="Name" required value={formData.fullName} onChange={(value) => setFormData((current) => ({ ...current, fullName: value }))} autoComplete="name" />
               <Field icon={Mail} label="E-Mail" type="email" required value={formData.email} onChange={(value) => setFormData((current) => ({ ...current, email: value }))} autoComplete="email" />
@@ -122,7 +122,7 @@ export const LeadSummaryModal: React.FC<LeadSummaryModalProps> = ({ isOpen, onCl
           <div className="mt-8 text-center">
             <CheckCircle className="mx-auto h-12 w-12 text-amber-300" />
             <h3 ref={preparedHeadingRef} tabIndex={-1} className="mt-4 text-2xl font-black text-white">Anfrage vorbereitet — noch nicht versendet.</h3>
-            <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-slate-400">Öffnen Sie die Anfrage in Ihrem E-Mail-Programm, prüfen Sie die Angaben und senden Sie sie selbst an RIAL Energy. Erst dann verlassen Daten Ihren Browser.</p>
+            <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-slate-400">Öffnen Sie die Anfrage in Ihrem E-Mail-Programm, prüfen Sie die Angaben und senden Sie sie selbst an AER. Erst dann verlassen Daten Ihren Browser.</p>
             <div className="mt-6 rounded-2xl border border-white/10 bg-[#071019] p-4 text-left text-sm text-slate-300">
               <p><strong className="text-white">System:</strong> {config.category}</p>
               <p className="mt-1"><strong className="text-white">Website-Indikation:</strong> ca. {pricing.kwp} kWp</p>

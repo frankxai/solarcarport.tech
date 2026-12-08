@@ -141,7 +141,7 @@ export default function SolarCarportPage() {
           </h1>
 
           <p className="mt-6 text-base sm:text-lg text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed">
-            Wählen Sie Ihre bevorzugte Bereitstellung: <strong>1-Zeile Embed-Code</strong> für WordPress/Wix, <strong>1-Klick Vercel Deploy</strong> für 100% Datensouveränität oder als <strong>React Component</strong>. Inklusive automatischer <strong>RIAL Energy Werks-Stückliste (BOM)</strong>.
+            Wählen Sie Ihre bevorzugte Bereitstellung: <strong>1-Zeile Embed-Code</strong> für WordPress/Wix, <strong>1-Klick Vercel Deploy</strong> für 100% Datensouveränität oder als <strong>React Component</strong>. Inklusive automatischer <strong>AER Werks-Stückliste (BOM)</strong>.
           </p>
 
           {/* Quick Metrics Cluster */}
@@ -332,7 +332,7 @@ export default function SolarCarportPage() {
                   className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500"
                 />
                 <p className="text-[10px] text-slate-500 mt-1">
-                  Berechnet automatisch Ihren Endkundenpreis über RIAL Energy Werks-Basis.
+                  Berechnet automatisch Ihren Endkundenpreis über AER Werks-Basis.
                 </p>
               </div>
             </div>
@@ -538,7 +538,7 @@ export default function SolarCarportPage() {
               </div>
               <h3 className="text-lg font-bold text-white">Automatischer ERP BOM Cut</h3>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Jede Anfrage generiert im Hintergrund automatisch die exakten RIAL Energy Seesen Werks-SKUs (Aluminium-Profile, EPDM-Kanäle, TOPCon Bifazial-Module, Klemmen, Wechselrichter). Null Aufwand für manuelle CAD-Planung.
+                Jede Anfrage generiert im Hintergrund automatisch die exakten AER Seesen Werks-SKUs (Aluminium-Profile, EPDM-Kanäle, TOPCon Bifazial-Module, Klemmen, Wechselrichter). Null Aufwand für manuelle CAD-Planung.
               </p>
             </div>
 
@@ -567,7 +567,7 @@ export default function SolarCarportPage() {
             Wählen Sie Ihren Fachpartner-Tarif
           </h2>
           <p className="text-sm text-slate-400 mt-2">
-            Monatlich kündbar, als souveräne Einmallizenz oder 100% kostenlos bei Hardware-Bezug über das RIAL Energy Zentrallager Seesen.
+            Monatlich kündbar, als souveräne Einmallizenz oder 100% kostenlos bei Hardware-Bezug über das AER Zentrallager Seesen.
           </p>
 
           {/* Cycle Toggle */}
@@ -666,7 +666,7 @@ export default function SolarCarportPage() {
                 </li>
                 <li className="flex items-center space-x-2">
                   <Check className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                  <span className="text-amber-400 font-semibold">5% Händler-Rabatt auf RIAL</span>
+                  <span className="text-amber-400 font-semibold">5% Händler-Rabatt auf AER</span>
                 </li>
               </ul>
             </div>
@@ -734,7 +734,7 @@ export default function SolarCarportPage() {
                 <span className="text-xs text-slate-400">/ Monat</span>
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Kostenlos für aktive RIAL Energy & PV-Lager Großhandelskunden.
+                Kostenlos für aktive AER & PV-Lager Großhandelskunden.
               </p>
 
               <ul className="space-y-2.5 text-xs text-slate-300 pt-2 border-t border-slate-800">
@@ -754,7 +754,7 @@ export default function SolarCarportPage() {
             </div>
 
             <button
-              onClick={() => alert('Kontaktanfrage: RIAL Energy Großhandels-Partnerschaft')}
+              onClick={() => alert('Kontaktanfrage: AER Großhandels-Partnerschaft')}
               className="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 font-bold text-xs transition-all"
             >
               Partner werden

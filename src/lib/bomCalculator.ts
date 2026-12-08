@@ -2,7 +2,7 @@ import { ConfiguratorState } from '@/components/configurator/Interactive2DRender
 import { BOMCalculationResult, BOMItem } from '@/types/tenant';
 
 /**
- * Single Source of Truth (SSOT) for RIAL Energy GmbH / PV-Lager
+ * Single Source of Truth (SSOT) for AER GmbH / PV-Lager
  * Bill-of-Materials (BOM) cut-list and structural calculations.
  */
 export function calculateRialBOM(config: ConfiguratorState): BOMCalculationResult {

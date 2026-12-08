@@ -42,7 +42,7 @@ export default function SystemCheckPage() {
     },
     {
       id: 'erp_seesen',
-      name: 'RIAL Energy ERP SKU & Lagerbestand (Seesen Hub)',
+      name: 'AER ERP SKU & Lagerbestand (Seesen Hub)',
       category: 'ERP Seesen',
       status: 'passed',
       latencyMs: 8,
@@ -154,7 +154,7 @@ export default function SystemCheckPage() {
           </h1>
 
           <p className="mt-4 text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Überprüfen Sie in Echtzeit die Integrität Ihrer Vercel-Instanz, die DIN EN 1991 Statik-Logik und die Schnittstelle zum RIAL Energy Werks-Lager Seesen.
+            Überprüfen Sie in Echtzeit die Integrität Ihrer Vercel-Instanz, die DIN EN 1991 Statik-Logik und die Schnittstelle zum AER Werks-Lager Seesen.
           </p>
 
           {/* Quick Status Pill */}
@@ -236,7 +236,7 @@ export default function SystemCheckPage() {
               <div className="flex items-center space-x-2.5">
                 <Database className="w-5 h-5 text-cyan-400" />
                 <div>
-                  <h3 className="text-sm font-bold text-white">Live RIAL Energy BOM Test-Berechnung</h3>
+                  <h3 className="text-sm font-bold text-white">Live AER BOM Test-Berechnung</h3>
                   <p className="text-xs text-slate-400 font-mono">Doppelcarport (16x TOPCon 470W + 22kW V2X + 15kWh LFP)</p>
                 </div>
               </div>

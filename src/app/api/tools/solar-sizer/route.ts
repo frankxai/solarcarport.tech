@@ -5,7 +5,7 @@ import { ConfiguratorState } from '@/components/configurator/Interactive2DRender
 /**
  * Standardized Model Context Protocol (MCP) & JSON-RPC Agent Tool Endpoint
  * Tool Name: solar_carport_sizer
- * Description: Calculates structural statics, bifacial energy yields, and RIAL Energy ERP BOM cut-lists for solar carports.
+ * Description: Calculates structural statics, bifacial energy yields, and AER ERP BOM cut-lists for solar carports.
  */
 export async function POST(req: NextRequest) {
   try {
@@ -121,7 +121,7 @@ export async function GET() {
   // Returns MCP tool schema declaration
   const toolDefinition = {
     name: 'solar_carport_sizer',
-    description: 'Calculates DIN EN 1991 statics, albedo bifacial yields, and RIAL Energy ERP SKU BOM cut-lists for solar carports in Germany and Europe.',
+    description: 'Calculates DIN EN 1991 statics, albedo bifacial yields, and AER ERP SKU BOM cut-lists for solar carports in Germany and Europe.',
     parameters: {
       type: 'object',
       properties: {

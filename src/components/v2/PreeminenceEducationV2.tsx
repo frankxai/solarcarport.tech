@@ -242,7 +242,7 @@ export const PreeminenceEducationV2Props: React.FC<PreeminenceEducationV2Props> 
               className="w-full h-full object-cover filter brightness-90 hover:scale-105 transition-transform duration-700"
             />
             <div className="absolute bottom-6 left-6 right-6 z-20 text-xs text-amber-300 bg-slate-950/90 p-4 rounded-2xl border border-slate-800 font-medium">
-              <span>RIAL Energy GmbH • Seesen / Harz, Germany</span>
+              <span>AER GmbH • Seesen / Harz, Germany</span>
             </div>
           </div>
 

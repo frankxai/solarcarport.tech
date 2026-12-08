@@ -841,7 +841,7 @@ export const StandaloneConfigurator: React.FC<StandaloneConfiguratorProps> = ({
           {/* Partner Certification Footnote */}
           <div className="p-3 rounded-lg bg-slate-950/40 border border-slate-800/60 text-[11px] text-slate-500 text-center">
             Offizieller Konfigurator von <strong className="text-slate-300">{tenant.branding.companyName}</strong>.
-            Powered by RIAL Energy Technologie.
+            Powered by AER Technologie.
           </div>
         </div>
 
@@ -1024,7 +1024,7 @@ export const StandaloneConfigurator: React.FC<StandaloneConfiguratorProps> = ({
               <div className="flex items-center space-x-2.5">
                 <Database className="w-5 h-5 text-cyan-400" />
                 <div>
-                  <h3 className="text-base font-bold text-white">RIAL Energy Seesen ERP Stückliste</h3>
+                  <h3 className="text-base font-bold text-white">AER Seesen ERP Stückliste</h3>
                   <p className="text-xs text-slate-400 font-mono">BOM Cut-List • Werkslogistik Seesen Hub</p>
                 </div>
               </div>

@@ -13,13 +13,13 @@ export const Footer: React.FC = () => {
               <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-400/20 bg-amber-400/10 text-amber-400"><Sun className="h-5 w-5" /></span>
               <span className="text-lg font-bold text-white font-['Poppins']">solarcarport<span className="text-amber-400">.tech</span></span>
             </div>
-            <p className="mt-4 max-w-sm leading-6">Spezialisierte Projekt- und Informationsseite der RIAL Energy GmbH für Solarcarports und PV-Überdachungen.</p>
+            <p className="mt-4 max-w-sm leading-6">Spezialisierte Projekt- und Informationsseite der AER GmbH für Solarcarports und PV-Überdachungen.</p>
           </div>
 
           <div>
             <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-white">Gruppe</h3>
             <ul className="mt-4 space-y-3">
-              <li><a className="inline-flex items-center gap-2 hover:text-white" href="https://www.rialenergy.de" target="_blank" rel="noreferrer">RIAL Energy GmbH <ExternalLink className="h-3.5 w-3.5" /></a></li>
+              <li><a className="inline-flex items-center gap-2 hover:text-white" href="https://www.rialenergy.de" target="_blank" rel="noreferrer">AER GmbH <ExternalLink className="h-3.5 w-3.5" /></a></li>
               <li><a className="inline-flex items-center gap-2 hover:text-white" href="https://www.pvlager.com" target="_blank" rel="noreferrer">PV Lager <ExternalLink className="h-3.5 w-3.5" /></a></li>
             </ul>
           </div>
@@ -32,7 +32,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} RIAL Energy GmbH · SolarCarport.tech</span>
+          <span>© {new Date().getFullYear()} AER GmbH · SolarCarport.tech</span>
           <nav aria-label="Rechtliche Hinweise" className="flex gap-4">
             <a href="https://www.rialenergy.de/impressum" target="_blank" rel="noreferrer" className="hover:text-white">Impressum</a>
             <a href="https://www.rialenergy.de/datenschutzerklarung" target="_blank" rel="noreferrer" className="hover:text-white">Datenschutz</a>

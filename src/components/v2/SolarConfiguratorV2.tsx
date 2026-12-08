@@ -362,7 +362,7 @@ export const SolarConfiguratorV2: React.FC<SolarConfiguratorV2Props> = ({ onOpen
               <div className="space-y-6">
                 <div>
                   <h3 className="text-2xl sm:text-3xl font-bold text-white font-['Poppins']">Step 4: Live ERP Bill of Materials</h3>
-                  <p className="text-sm text-slate-300 mt-1">Real-time inventory calculation directly from RIAL Energy's Seesen distribution hub.</p>
+                  <p className="text-sm text-slate-300 mt-1">Real-time inventory calculation directly from AER's Seesen distribution hub.</p>
                 </div>
 
                 <div className="bg-slate-950 p-6 rounded-3xl border border-slate-800 space-y-3.5 text-xs font-normal">
@@ -498,7 +498,7 @@ export const SolarConfiguratorV2: React.FC<SolarConfiguratorV2Props> = ({ onOpen
               <div className="space-y-6">
                 <div>
                   <h3 className="text-2xl sm:text-3xl font-bold text-white font-['Poppins']">Step 6: Configuration Ready</h3>
-                  <p className="text-sm text-slate-300 mt-1">Receive your official engineering PDF dossier & direct quotation from RIAL Energy.</p>
+                  <p className="text-sm text-slate-300 mt-1">Receive your official engineering PDF dossier & direct quotation from AER.</p>
                 </div>
 
                 <div className="bg-slate-950 p-7 rounded-3xl border border-slate-800 space-y-5">

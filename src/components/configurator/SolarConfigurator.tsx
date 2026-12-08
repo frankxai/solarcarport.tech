@@ -272,7 +272,7 @@ export const SolarConfigurator: React.FC<SolarConfiguratorProps> = ({ selectedCa
                     <Wrench className="w-5 h-5 text-amber-400" />
                     <div>
                       <div className="font-bold text-white text-sm">Komplettmontage & Netzanschluss</div>
-                      <div className="text-xs text-slate-400">Fachmontage durch zertifizierte RIAL Partner</div>
+                      <div className="text-xs text-slate-400">Fachmontage durch zertifizierte AER Partner</div>
                     </div>
                   </div>
                   <input

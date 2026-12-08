@@ -35,7 +35,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenConfigurator, onOpenERP })
               solarcarport<span className="text-amber-400 font-extrabold">.tech</span>
             </span>
             <span className="block truncate text-[9.5px] font-semibold uppercase tracking-[0.2em] text-slate-400 font-['Poppins']">
-              RIAL Energy GmbH • Seesen / Harz
+              AER GmbH • Seesen / Harz
             </span>
           </span>
         </a>
@@ -64,7 +64,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenConfigurator, onOpenERP })
             <button
               onClick={onOpenERP}
               className="hidden lg:flex items-center space-x-2 px-4 py-2 rounded-full liquid-glass-cyan text-xs font-semibold text-cyan-300 hover:text-cyan-200 transition-all cursor-pointer font-['Poppins'] shadow-sm"
-              title="Echtzeit-Lagerbestand RIAL Energy Hub Seesen"
+              title="Echtzeit-Lagerbestand AER Hub Seesen"
             >
               <Database className="w-3.5 h-3.5 text-cyan-400" />
               <span>ERP Bestand (Seesen)</span>
