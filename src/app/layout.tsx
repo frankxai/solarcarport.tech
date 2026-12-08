@@ -5,14 +5,14 @@ import { buildStructuredData } from '@/lib/structured-data.mjs';
 export const metadata: Metadata = {
   metadataBase: new URL('https://solarcarport.tech'),
   title: 'SolarCarport.tech | PV-Überdachungen & Solarcarports aus Seesen',
-  description: 'RIAL Energy GmbH – Modulare Aluminium-Solarcarports, PV-Terrassen und Solar-Überdachungen. Statisch berechnet nach DIN EN 1991, 0% MwSt, bifaziale Module. Materialkompetenz aus Seesen, Deutschland.',
-  keywords: 'Solarcarport, PV-Überdachung, Solar Terrasse, RIAL Energy, Solarpflicht, Bifaziale Module, Aluminium Carport, Seesen, DIN EN 1991, 0% MwSt',
+  description: 'AER GmbH – Modulare Aluminium-Solarcarports, PV-Terrassen und Solar-Überdachungen. Statisch berechnet nach DIN EN 1991, 0% MwSt, bifaziale Module. Materialkompetenz aus Seesen, Deutschland.',
+  keywords: 'Solarcarport, PV-Überdachung, Solar Terrasse, AER, Solarpflicht, Bifaziale Module, Aluminium Carport, Seesen, DIN EN 1991, 0% MwSt',
   alternates: {
     canonical: '/',
   },
   openGraph: {
     title: 'SolarCarport.tech | PV-Überdachungen & Solarcarports aus Seesen',
-    description: 'RIAL Energy GmbH – Modulare Aluminium-Solarcarports, PV-Terrassen und Solar-Überdachungen. Statisch berechnet nach DIN EN 1991, 0% MwSt, bifaziale Module.',
+    description: 'AER GmbH – Modulare Aluminium-Solarcarports, PV-Terrassen und Solar-Überdachungen. Statisch berechnet nach DIN EN 1991, 0% MwSt, bifaziale Module.',
     url: 'https://solarcarport.tech/',
     siteName: 'SolarCarport.tech',
     locale: 'de_DE',

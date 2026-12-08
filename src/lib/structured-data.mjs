@@ -14,9 +14,9 @@
  *    of the source URL, the date read, and the exact contiguous price token it was read
  *    from (src/lib/product-lines.mjs). No evidence record claims the label and price are
  *    one contiguous page string — the page separates them.
- *  - The relationship between AER GmbH and the "RIAL Energy GmbH" named in this repo's
- *    visible copy is deliberately not asserted. `name` is the Impressum entity and
- *    nothing links the two.
+ *  - The visible copy in src/app/layout.tsx and this graph name the same entity (AER GmbH).
+ *    The brand migration retired the previous entity name; nothing here links the two and
+ *    no parent/group relationship is asserted. `name` is the Impressum entity, full stop.
  */
 import { COMPANY } from './company-data.mjs';
 import { SITE_URL } from './site-routes.mjs';

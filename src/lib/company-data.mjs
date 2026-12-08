@@ -14,13 +14,17 @@
  * The live page wins here. If a future reviewer "tidies" this into a spaced form, the
  * NAP stops matching the page that legally publishes it, which is the whole point of
  * this file. Change the Impressum first, then this value.
+ * Cross-property note: the companion property frankxai/aurevia-solar now stores the
+ * registered spaced form ("Herrhäuser Str. 11") and records this same discrepancy. The
+ * two agree on every other field; the space is the only difference, and it resolves
+ * when this domain's Impressum is re-issued with the registered form.
  *
- * ENTITY MISMATCH, flagged, not resolved:
- * The repository's visible copy names "RIAL Energy GmbH" (src/app/layout.tsx title,
- * description, keywords). The Impressum for this domain names AER GmbH as responsible.
- * This file follows the Impressum because that is the legally published operator. The
- * relationship between AER GmbH and RIAL Energy GmbH is NOT asserted anywhere in this
- * code or in the JSON-LD built from it. See the PR body: this needs an entity decision.
+ * ENTITY NAME, resolved by the brand migration (2026-12-08):
+ * The repository's visible copy previously named a different legal entity in
+ * src/app/layout.tsx (title, description, keywords). The operator ruled that AER is the
+ * brand and retired the earlier name; that copy now names AER GmbH, so the visible copy
+ * and this file agree. No parent or group relationship between the two is asserted
+ * anywhere in this code or in the JSON-LD built from it.
  *
  * Plain ESM on purpose: `tests/public-invariants.test.mjs` imports the same values the
  * JSON-LD emits, with no compiler, no bundler and no dependencies.
