@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Vom passiven Stromkunden zum souveränen Energie-Architekten | SolarCarport.tech',
-  description: 'Vom passiven Stromkunden zum souveränen Energie-Architekten. Entdecken Sie die digitale Solar-Zukunft mit RIAL Energy.',
+  description: 'Vom passiven Stromkunden zum souveränen Energie-Architekten. Entdecken Sie die digitale Solar-Zukunft mit AER.',
   alternates: {
     canonical: '/digital',
   },

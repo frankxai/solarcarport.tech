@@ -267,7 +267,7 @@ export default function DigitalProductsPage() {
               <div className="space-y-3">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center justify-between">
                   <span>Generierte Stückliste (BOM & Profile)</span>
-                  <span className="text-[10px] text-amber-400 font-normal">RIAL Energy Kompatibel</span>
+                  <span className="text-[10px] text-amber-400 font-normal">AER Kompatibel</span>
                 </h4>
 
                 <div className="rounded-2xl border border-slate-800/90 bg-slate-950/60 divide-y divide-slate-800/60 text-xs">
@@ -351,7 +351,7 @@ export default function DigitalProductsPage() {
                 </div>
                 <div className="flex items-start space-x-2.5">
                   <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                  <span><strong>100 € Hardware-Gutschein</strong> für RIAL Energy Carport-Bausätze inklusive.</span>
+                  <span><strong>100 € Hardware-Gutschein</strong> für AER Carport-Bausätze inklusive.</span>
                 </div>
               </div>
             </div>
@@ -396,7 +396,7 @@ export default function DigitalProductsPage() {
                 </div>
                 <div className="flex items-start space-x-2.5">
                   <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                  <span><strong>Python & MCP Sizing Tool:</strong> Direkte SKU-Stücklisten-Berechnung für RIAL Profile.</span>
+                  <span><strong>Python & MCP Sizing Tool:</strong> Direkte SKU-Stücklisten-Berechnung für AER Profile.</span>
                 </div>
                 <div className="flex items-start space-x-2.5">
                   <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
@@ -479,7 +479,7 @@ export default function DigitalProductsPage() {
               SolarCarport Embed: Das White-Label Widget für Installateure
             </h3>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Integrieren Sie unseren interaktiven 3D/2D-Konfigurator mit 1 Zeile HTML-Code auf Ihrer Handwerker-Website. Erfassen Sie qualifizierte Leads inklusive automatischer RIAL Energy Seesen Werks-Stückliste (BOM).
+              Integrieren Sie unseren interaktiven 3D/2D-Konfigurator mit 1 Zeile HTML-Code auf Ihrer Handwerker-Website. Erfassen Sie qualifizierte Leads inklusive automatischer AER Seesen Werks-Stückliste (BOM).
             </p>
             <div className="flex flex-wrap gap-4 text-xs text-slate-300 pt-1">
               <span className="flex items-center space-x-1.5 text-emerald-400 font-semibold">
@@ -581,7 +581,7 @@ export default function DigitalProductsPage() {
                     <span className="text-emerald-400">$</span> <span className="text-cyan-300">solar-architect --spots 2 --surface concrete --wallbox v2x</span>
                   </div>
                   <div className="p-4 rounded-xl bg-slate-900/90 text-slate-300 space-y-1 text-[11px] border border-slate-800">
-                    <div className="text-amber-400 font-bold">=== RIAL ENERGY SOLAR CARPORT CALCULATION ===</div>
+                    <div className="text-amber-400 font-bold">=== AER SOLAR CARPORT CALCULATION ===</div>
                     <div>• Capacity: <span className="text-white font-semibold">7.60 kWp</span> (16x Bifacial TOPCon 475W Glass)</div>
                     <div>• Structural: <span className="text-white">4x RAL-ALU-POST-2800, 5x RAL-PUR-60</span></div>
                     <div>• Bifacial Albedo Gain: <span className="text-cyan-400 font-semibold">+19.6%</span></div>

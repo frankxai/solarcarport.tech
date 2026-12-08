@@ -98,7 +98,7 @@ export const LiveERPDrawer: React.FC<LiveERPDrawerProps> = ({ isOpen, onClose, c
                 <Database className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-white font-['Playfair_Display']">RIAL Energy ERP Lager-Engine</h3>
+                <h3 className="text-lg font-bold text-white font-['Playfair_Display']">AER ERP Lager-Engine</h3>
                 <p className="text-xs text-slate-300 font-mono">Live Stücklisten-Kalkulation • Zentrallager Seesen (Harz)</p>
               </div>
             </div>

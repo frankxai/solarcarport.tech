@@ -36,7 +36,7 @@ export const Hero: React.FC<HeroProps> = ({ onStartConfigurator }) => {
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8 font-light font-['Poppins']">
-              Solarcarports und PV-Überdachungen für private Grundstücke, Gewerbe und Fuhrparks — statisch berechnet nach DIN EN 1991, mit 0% MwSt (§ 12 Abs. 3 UStG) und geprüftem RIAL Energy Lagerbestand.
+              Solarcarports und PV-Überdachungen für private Grundstücke, Gewerbe und Fuhrparks — statisch berechnet nach DIN EN 1991, mit 0% MwSt (§ 12 Abs. 3 UStG) und geprüftem AER Lagerbestand.
             </p>
 
             <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center font-['Poppins']">
@@ -81,7 +81,7 @@ export const Hero: React.FC<HeroProps> = ({ onStartConfigurator }) => {
         <div className="section-shell">
           <div className="mb-4 flex items-center justify-between">
             <span className="technical-label text-slate-400 text-[11px] font-semibold">Schnelleinstieg nach Anwendungsbereich</span>
-            <span className="hidden text-xs text-slate-500 sm:inline font-mono">RIAL Energy GmbH • Seesen</span>
+            <span className="hidden text-xs text-slate-500 sm:inline font-mono">AER GmbH • Seesen</span>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

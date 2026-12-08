@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
     console.log(`Postcode / Location: ${customer.postcode || project.postcode} | Timeline: ${customer.timeline || project.timeline}`);
     console.log(`System: ${config.category.toUpperCase()} | ${bomResult.kwp} kWp | ${config.spots} Spots`);
     console.log(`Calculated Customer Price: €${pricing?.totalEur?.toLocaleString('de-DE') || 'N/A'}`);
-    console.log('─── RIAL ENERGY WHOLESALE BOM DISPATCH (SEESEN HUB) ───');
+    console.log('─── AER WHOLESALE BOM DISPATCH (SEESEN HUB) ───');
     console.log(`Wholesale Value: €${bomResult.wholesaleNetSubtotalEur.toFixed(2)} (Net) | Weight: ${bomResult.totalWeightKg} kg`);
     console.log(`Items (${bomResult.items.length}):`);
     bomResult.items.forEach(i => console.log(`  - [${i.sku}] ${i.description} x ${i.qty} ${i.unit}`));
