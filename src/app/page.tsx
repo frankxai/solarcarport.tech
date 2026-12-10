@@ -7,7 +7,9 @@ import { Hero } from '@/components/Hero';
 import { LeadSummaryModal } from '@/components/lead/LeadSummaryModal';
 import { PreeminenceEducation } from '@/components/PreeminenceEducation';
 import { ProductShowcase } from '@/components/ProductShowcase';
-import { PricingBreakdown, SolarConfigurator } from '@/components/configurator/SolarConfigurator';
+import { PlanningIndication, SolarConfigurator } from '@/components/configurator/SolarConfigurator';
+import { planningFor } from '../../lib/planning.mjs';
+import catalogue from '../../data/catalog.observed.json';
 import type { ConfiguratorState } from '@/components/configurator/Interactive2DRenderer';
 
 const initialConfig: ConfiguratorState = {
@@ -24,28 +26,14 @@ const initialConfig: ConfiguratorState = {
   assemblyService: true,
 };
 
-const initialPricing: PricingBreakdown = {
-  baseCarportPrice: 0,
-  modulesPrice: 0,
-  inverterPrice: 0,
-  wallboxPrice: 0,
-  batteryPrice: 0,
-  assemblyPrice: 0,
-  subtotal: 0,
-  vatAmount: 0,
-  totalEur: 0,
-  kwp: 0,
-  annualKwhYield: 0,
-  annualSavingsEur: 0,
-  paybackYears: 0,
-};
+const initialPlanning: PlanningIndication = planningFor(catalogue.products, 2) as PlanningIndication;
 
 export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState<ConfiguratorState['category']>('double');
   const [configuratorKey, setConfiguratorKey] = useState(0);
   const [leadOpen, setLeadOpen] = useState(false);
   const [activeConfig, setActiveConfig] = useState<ConfiguratorState>(initialConfig);
-  const [activePricing, setActivePricing] = useState<PricingBreakdown>(initialPricing);
+  const [activePlanning, setActivePlanning] = useState<PlanningIndication>(initialPlanning);
 
   const startConfigurator = (category: ConfiguratorState['category'] = selectedCategory) => {
     setSelectedCategory(category);
@@ -55,9 +43,9 @@ export default function Home() {
     });
   };
 
-  const openRequest = (config: ConfiguratorState, pricing: PricingBreakdown) => {
+  const openRequest = (config: ConfiguratorState, planning: PlanningIndication) => {
     setActiveConfig(config);
-    setActivePricing(pricing);
+    setActivePlanning(planning);
     setLeadOpen(true);
   };
 
@@ -69,7 +57,7 @@ export default function Home() {
       <PreeminenceEducation />
       <SolarConfigurator key={configuratorKey} selectedCategory={selectedCategory} onOpenLeadModal={openRequest} />
       <Footer />
-      <LeadSummaryModal isOpen={leadOpen} onClose={() => setLeadOpen(false)} config={activeConfig} pricing={activePricing} />
+      <LeadSummaryModal isOpen={leadOpen} onClose={() => setLeadOpen(false)} config={activeConfig} pricing={activePlanning} />
     </main>
   );
 }

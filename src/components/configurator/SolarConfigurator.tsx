@@ -4,26 +4,30 @@ import React, { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { ArrowRight, Battery, Building2, Car, Check, ChevronLeft, ChevronRight, Home, Info, MapPin, PlugZap, Shield, Sparkles, Wrench } from 'lucide-react';
 import type { ConfiguratorState } from './Interactive2DRenderer';
+import { planningFor } from '../../../lib/planning.mjs';
+import catalogue from '../../../data/catalog.observed.json';
 
 interface SolarConfiguratorProps {
   selectedCategory: ConfiguratorState['category'];
-  onOpenLeadModal: (config: ConfiguratorState, pricing: PricingBreakdown) => void;
+  onOpenLeadModal: (config: ConfiguratorState, planning: PlanningIndication) => void;
 }
 
-export interface PricingBreakdown {
-  baseCarportPrice: number;
-  modulesPrice: number;
-  inverterPrice: number;
-  wallboxPrice: number;
-  batteryPrice: number;
-  assemblyPrice: number;
-  subtotal: number;
-  vatAmount: number;
-  totalEur: number;
-  kwp: number;
-  annualKwhYield: number;
-  annualSavingsEur: number;
-  paybackYears: number;
+export interface PlanningIndication {
+  spots: number;
+  /** Modules derived from the catalogue module and the bay grid, or null when unusable. */
+  modules: number | null;
+  /** Nameplate power from the catalogue module. Null means "not estimated", never zero. */
+  kwp: number | null;
+  moduleName: string | null;
+  moduleWatts: number | null;
+  /** The arithmetic that produced the number, shown to the visitor. */
+  assumptions: string;
+  /**
+   * There is deliberately no euro field here.
+   * A price requires a verified section table, a module datasheet and a
+   * checked structure. Until those exist, the configurator says "auf Anfrage"
+   * rather than computing a number nobody has verified.
+   */
 }
 
 const categories: Array<{ id: ConfiguratorState['category']; name: string; detail: string; icon: typeof Car }> = [
@@ -69,26 +73,11 @@ export const SolarConfigurator: React.FC<SolarConfiguratorProps> = ({ selectedCa
     setConfig((current) => ({ ...current, [key]: value }));
   };
 
-  const pricing = useMemo<PricingBreakdown>(() => {
-    const modules = config.category === 'commercial' ? Math.max(config.spots * 4, 24) : config.category === 'double' ? 16 : config.category === 'terrace' ? 10 : 8;
-    const kwp = Math.round(modules * 0.45 * 10) / 10;
-    const baseCarportPrice = config.category === 'commercial' ? config.spots * 2650 : config.category === 'double' ? 5200 : config.category === 'terrace' ? 4400 : 3200;
-    const modulesPrice = modules * 150;
-    const inverterPrice = Math.round(kwp * 170 + 900);
-    const wallboxPrice = config.wallbox ? (config.wallboxType === 'v2x' ? 1650 : 850) : 0;
-    const batteryPrice = config.battery ? Number(config.batterySize) * 390 : 0;
-    const assemblyPrice = config.assemblyService ? Math.round(baseCarportPrice * 0.3) : 0;
-    const subtotal = baseCarportPrice + modulesPrice + inverterPrice + wallboxPrice + batteryPrice + assemblyPrice;
-    const vatAmount = Math.round(subtotal * 0.19);
-    const totalEur = subtotal + vatAmount;
-    const annualKwhYield = Math.round(kwp * 900);
-    const annualSavingsEur = Math.round(annualKwhYield * 0.3);
-    const paybackYears = annualSavingsEur > 0 ? Math.round((totalEur / annualSavingsEur) * 10) / 10 : 0;
-    return { baseCarportPrice, modulesPrice, inverterPrice, wallboxPrice, batteryPrice, assemblyPrice, subtotal, vatAmount, totalEur, kwp, annualKwhYield, annualSavingsEur, paybackYears };
-  }, [config]);
+  const planning = useMemo<PlanningIndication>(
+    () => planningFor(catalogue.products, config.spots) as PlanningIndication,
+    [config.spots],
+  );
 
-  const rangeLow = Math.round(pricing.totalEur * 0.8 / 500) * 500;
-  const rangeHigh = Math.round(pricing.totalEur * 1.25 / 500) * 500;
   const readyForNext = step !== 1 || /^\d{5}$/.test(postcode);
   const advanceStep = () => {
     if (!readyForNext) return;
@@ -135,10 +124,10 @@ export const SolarConfigurator: React.FC<SolarConfiguratorProps> = ({ selectedCa
                 <span className="rounded-full bg-sky-300/10 px-3 py-1 text-xs font-bold text-sky-200">keine Preiszusage</span>
               </div>
               <dl className="mt-5 grid grid-cols-2 gap-3 text-sm">
-                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3"><dt className="text-xs text-slate-500">PV-Leistung</dt><dd className="mt-1 font-extrabold text-white">ca. {pricing.kwp} kWp</dd></div>
-                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3"><dt className="text-xs text-slate-500">Investitionsrahmen</dt><dd className="mt-1 font-extrabold text-white">{rangeLow.toLocaleString('de-DE')}–{rangeHigh.toLocaleString('de-DE')} €</dd></div>
+                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3"><dt className="text-xs text-slate-500">PV-Leistung</dt><dd className="mt-1 font-extrabold text-white">{planning.kwp !== null ? `ca. ${planning.kwp.toLocaleString('de-DE', { maximumFractionDigits: 2 })} kWp` : 'keine Schätzung'}</dd></div>
+                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3"><dt className="text-xs text-slate-500">Preis</dt><dd className="mt-1 font-extrabold text-white">auf Anfrage</dd></div>
               </dl>
-              <p className="mt-4 text-xs leading-5 text-slate-500">Annahmen: 450-W-Module, 900 kWh/kWp Jahresertrag, 0,30 €/kWh, Standard-MwSt. von 19 %. Steuerliche Sonderregeln, Statik, Tiefbau, Netzanschluss und Standortbedingungen können das Ergebnis ändern.</p>
+              <p className="mt-4 text-xs leading-5 text-slate-500">{planning.assumptions} Ein Preis entsteht erst, wenn Querschnitt, Modul und Montage geprüft sind.</p>
             </div>
           </aside>
 
@@ -192,11 +181,12 @@ export const SolarConfigurator: React.FC<SolarConfiguratorProps> = ({ selectedCa
                       <Summary label="System" value={categories.find((item) => item.id === config.category)?.name ?? config.category} />
                       <Summary label="Projektregion" value={postcode || 'nicht angegeben'} />
                       <Summary label="Zeitraum" value={timeline} />
-                      <Summary label="Planungsrahmen" value={`${rangeLow.toLocaleString('de-DE')}–${rangeHigh.toLocaleString('de-DE')} €`} />
+                      <Summary label="PV-Leistung" value={planning.kwp !== null ? `ca. ${planning.kwp.toLocaleString('de-DE', { maximumFractionDigits: 2 })} kWp` : 'keine Schätzung'} />
+                      <Summary label="Preis" value="auf Anfrage" />
                     </div>
                   </div>
                   <ul className="mt-6 space-y-3 text-sm text-slate-300"><li className="flex gap-3"><Check className="h-5 w-5 shrink-0 text-amber-300" />Annahmen bleiben sichtbar und überprüfbar.</li><li className="flex gap-3"><Check className="h-5 w-5 shrink-0 text-amber-300" />Keine automatische ERP-, CRM- oder KI-Übertragung.</li><li className="flex gap-3"><Check className="h-5 w-5 shrink-0 text-amber-300" />Verbindlichkeit erst nach persönlicher Prüfung.</li></ul>
-                  <button onClick={() => onOpenLeadModal(config, pricing)} className="touch-target mt-7 flex w-full items-center justify-center gap-3 rounded-xl bg-amber-300 px-6 font-extrabold text-slate-950 hover:bg-amber-200">Anfrage vorbereiten <ArrowRight className="h-5 w-5" /></button>
+                  <button onClick={() => onOpenLeadModal(config, planning)} className="touch-target mt-7 flex w-full items-center justify-center gap-3 rounded-xl bg-amber-300 px-6 font-extrabold text-slate-950 hover:bg-amber-200">Anfrage vorbereiten <ArrowRight className="h-5 w-5" /></button>
                 </div>
               )}
             </div>

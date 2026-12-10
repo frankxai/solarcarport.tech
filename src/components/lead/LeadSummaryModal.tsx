@@ -3,17 +3,19 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle, Mail, MapPin, Phone, User, X } from 'lucide-react';
 import type { ConfiguratorState } from '../configurator/Interactive2DRenderer';
-import type { PricingBreakdown } from '../configurator/SolarConfigurator';
+import type { PlanningIndication } from '../configurator/SolarConfigurator';
 
 interface LeadSummaryModalProps {
   isOpen: boolean;
   onClose: () => void;
   config: ConfiguratorState;
-  pricing: PricingBreakdown;
+  pricing: PlanningIndication;
 }
 
 export const LeadSummaryModal: React.FC<LeadSummaryModalProps> = ({ isOpen, onClose, config, pricing }) => {
   const [prepared, setPrepared] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
   const [formData, setFormData] = useState({ fullName: '', email: '', phone: '', zipCity: '', timeline: '3-6 Monate', notes: '' });
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -53,6 +55,45 @@ export const LeadSummaryModal: React.FC<LeadSummaryModalProps> = ({ isOpen, onCl
     ].join('\n');
     return `mailto:info@rialenergy.de?subject=${encodeURIComponent('Projektanfrage SolarCarport.tech')}&body=${encodeURIComponent(body)}`;
   }, [config.category, formData]);
+
+  const submit = async () => {
+    setSending(true);
+    setSendError(null);
+    try {
+      const res = await fetch('/api/anfrage', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.fullName,
+          email: formData.email,
+          phone: formData.phone,
+          message: `${formData.notes || 'Planungsanfrage'}\nPLZ / Ort: ${formData.zipCity}\nZeitraum: ${formData.timeline}`,
+          spots: config.spots,
+          category: config.category,
+          kwp: pricing.kwp,
+          module: pricing.moduleName,
+          consent: true,
+        }),
+      });
+      const data = (await res.json()) as { ok?: boolean; recorded?: boolean; errors?: Record<string, string>; humanNextStep?: string };
+      if (res.ok && data.recorded) {
+        setPrepared(true);
+        return;
+      }
+      if (res.status === 400 && data.errors) {
+        setSendError(Object.values(data.errors).join(' '));
+        return;
+      }
+      setSendError(
+        data.humanNextStep ??
+          'Die Anfrage konnte nicht gespeichert werden. Sie können sie stattdessen als E-Mail senden.',
+      );
+    } catch {
+      setSendError('Netzwerkfehler. Bitte erneut versuchen oder die E-Mail-Kopie nutzen.');
+    } finally {
+      setSending(false);
+    }
+  };
 
   if (!isOpen) return null;
 
@@ -95,8 +136,8 @@ export const LeadSummaryModal: React.FC<LeadSummaryModalProps> = ({ isOpen, onCl
         </div>
 
         {!prepared ? (
-          <form onSubmit={(event) => { event.preventDefault(); setPrepared(true); }} className="mt-7 space-y-4">
-            <p className="rounded-2xl border border-sky-300/20 bg-sky-300/[0.06] p-4 text-xs leading-5 text-sky-100">Ihre Kontaktdaten werden zunächst nur in diesem Browser vorbereitet. Empfänger einer von Ihnen ausdrücklich im E-Mail-Programm versendeten Anfrage ist die RIAL Energy GmbH. Es wird nichts automatisch gesendet; Daten verlassen Ihren Browser erst, wenn Sie den Versand selbst auslösen. Details: <a href="https://www.rialenergy.de/datenschutzerklarung" target="_blank" rel="noreferrer" className="font-bold underline">Datenschutzerklärung</a> und <a href="https://www.rialenergy.de/impressum" target="_blank" rel="noreferrer" className="font-bold underline">Impressum</a>.</p>
+          <form onSubmit={(event) => { event.preventDefault(); void submit(); }} className="mt-7 space-y-4">
+            <p className="rounded-2xl border border-sky-300/20 bg-sky-300/[0.06] p-4 text-xs leading-5 text-sky-100">Beim Absenden wird Ihre Anfrage an unseren Server übertragen und dort gespeichert: Name, E-Mail, Telefon, Angaben zum Projekt. Sie erhalten keine automatische Bestätigung von Statik, Verfügbarkeit oder Preis. Alternativ können Sie die Anfrage als E-Mail-Kopie öffnen, dann verlassen die Daten erst durch Sie den Browser. Details: <a href="https://www.rialenergy.de/datenschutzerklarung" target="_blank" rel="noreferrer" className="font-bold underline">Datenschutzerklärung</a> und <a href="https://www.rialenergy.de/impressum" target="_blank" rel="noreferrer" className="font-bold underline">Impressum</a>.</p>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field icon={User} label="Name" required value={formData.fullName} onChange={(value) => setFormData((current) => ({ ...current, fullName: value }))} autoComplete="name" />
               <Field icon={Mail} label="E-Mail" type="email" required value={formData.email} onChange={(value) => setFormData((current) => ({ ...current, email: value }))} autoComplete="email" />
@@ -105,16 +146,17 @@ export const LeadSummaryModal: React.FC<LeadSummaryModalProps> = ({ isOpen, onCl
             </div>
             <label className="block text-sm font-bold text-white">Projektzeitraum<select value={formData.timeline} onChange={(event) => setFormData((current) => ({ ...current, timeline: event.target.value }))} className="touch-target mt-2 w-full rounded-xl border border-white/10 bg-[#071019] px-4 text-white"><option>so bald wie möglich</option><option>1-3 Monate</option><option>3-6 Monate</option><option>6-12 Monate</option><option>frühe Planung</option></select></label>
             <label className="block text-sm font-bold text-white">Hinweise<textarea rows={4} value={formData.notes} onChange={(event) => setFormData((current) => ({ ...current, notes: event.target.value }))} placeholder="Standort, Maße, Besonderheiten oder Fragen" className="mt-2 w-full rounded-xl border border-white/10 bg-[#071019] p-4 text-white placeholder:text-slate-600" /></label>
-            <button type="submit" className="touch-target flex w-full items-center justify-center gap-3 rounded-xl bg-amber-300 px-6 font-extrabold text-slate-950">Anfrage prüfen <ArrowRight className="h-5 w-5" /></button>
+            <button type="submit" disabled={sending} className="touch-target flex w-full items-center justify-center gap-3 rounded-xl bg-amber-300 px-6 font-extrabold text-slate-950 disabled:opacity-60">{sending ? 'Wird gesendet…' : 'Anfrage senden'} <ArrowRight className="h-5 w-5" /></button>
+            {sendError ? <p className="border-l-2 border-red-400 pl-3 text-xs leading-5 text-red-200" role="alert">{sendError}</p> : null}
           </form>
         ) : (
           <div className="mt-8 text-center">
             <CheckCircle className="mx-auto h-12 w-12 text-amber-300" />
-            <h3 ref={preparedHeadingRef} tabIndex={-1} className="mt-4 text-2xl font-black text-white">Anfrage vorbereitet — noch nicht versendet.</h3>
-            <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-slate-400">Öffnen Sie die Anfrage in Ihrem E-Mail-Programm, prüfen Sie die Angaben und senden Sie sie selbst an RIAL Energy. Erst dann verlassen Daten Ihren Browser.</p>
+            <h3 ref={preparedHeadingRef} tabIndex={-1} className="mt-4 text-2xl font-black text-white">Anfrage ist eingegangen.</h3>
+            <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-slate-400">Wir haben Ihre Angaben gespeichert. Statik, Verfügbarkeit und Preis bleiben offen, bis sie geprüft sind. Eine Kopie können Sie zusätzlich per E-Mail senden.</p>
             <div className="mt-6 rounded-2xl border border-white/10 bg-[#071019] p-4 text-left text-sm text-slate-300">
               <p><strong className="text-white">System:</strong> {config.category}</p>
-              <p className="mt-1"><strong className="text-white">Website-Indikation:</strong> ca. {pricing.kwp} kWp</p>
+              <p className="mt-1"><strong className="text-white">Website-Indikation:</strong> {pricing.kwp !== null ? `ca. ${pricing.kwp.toLocaleString('de-DE', { maximumFractionDigits: 2 })} kWp` : 'keine Schätzung'}</p>
               <p className="mt-1 text-xs text-slate-500">Keine technische Freigabe, keine Verfügbarkeits- oder Preisgarantie.</p>
             </div>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">

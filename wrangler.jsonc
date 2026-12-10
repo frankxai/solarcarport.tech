@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "solarcarport-storefront",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "INQUIRIES",
+      "id": "33f2bc2be2e440cc873228c232bcfddb"
+    }
+  ],
+  "observability": { "enabled": true }
+}
